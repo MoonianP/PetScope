@@ -1,0 +1,23 @@
+camera: 0          # webcam index or rtsp://user:pass@ip:port/stream
+pets:
+  - name: Luna
+    species: cat
+  # - name: Biscuit
+  #   species: dog
+
+alerts:
+  lethargy_threshold: 0.80      # flag if >80% inactive
+  inactive_alert_hours: 4       # alert if no pet detected for N hours
+  unusual_behaviour_zscore: 2.5 # z-score threshold for anomaly
+
+dashboard:
+  port: 8081
+  host: "127.0.0.1"   # NEVER 0.0.0.0 — local only for privacy
+
+model:
+  detector: "yolov8n.pt"        # nano = fastest on CPU (~15 FPS)
+  confidence: 0.45
+
+logging:
+  db_path: "petscope.db"
+  report_dir: "reports"

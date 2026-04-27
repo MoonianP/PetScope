@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+
+# Database (contains pet activity data — keep local)
+*.db
+
+# Runtime / logs
+*.log
+petscope.log
+
+# macOS
+.DS_Store
