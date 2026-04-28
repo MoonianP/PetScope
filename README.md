@@ -156,9 +156,15 @@ PetScope/
 
 ## 📸 Screenshot
 
-*(Add your screenshot here after first run)*
+Live dashboard with multi-pet tracking, activity timeline, lethargy index, and MJPEG live feed:
 
-![Dashboard screenshot placeholder](docs/screenshot_placeholder.png)
+![PetScope dashboard with two pets, activity timeline, and lethargy index](https://raw.githubusercontent.com/MoonianP/PetScope/master/docs/screenshot_dashboard.png)
+
+Generate your own screenshot from seeded demo data:
+
+```bash
+python3 scripts/generate_dashboard_screenshot.py
+```
 
 ---
 
