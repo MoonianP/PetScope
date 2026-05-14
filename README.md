@@ -158,7 +158,9 @@ PetScope/
 
 Live dashboard with multi-pet tracking, activity timeline, lethargy index, and MJPEG live feed:
 
-![PetScope dashboard with two pets, activity timeline, and lethargy index](https://raw.githubusercontent.com/MoonianP/PetScope/master/docs/screenshot_dashboard.png)
+![PetScope dashboard — live feed, activity timeline, and lethargy index](https://files.catbox.moe/xpw3m2.png)
+
+![PetScope activity metrics — score cards and alerts log](https://files.catbox.moe/jsf4tx.png)
 
 Generate your own screenshot from seeded demo data:
 
