@@ -29,6 +29,16 @@ Runs locally in **fun mode** (nothing leaves your machine — the pet is built f
 python run_companion.py        # http://127.0.0.1:8082
 ```
 
+### 🏡 Your pet's village
+
+From the pet screen, hit **Visit your pet's village** — a handcrafted **papercraft pop-up diorama** (built with three.js): a round lane on a printed green where cottages rise one by one and your pet walks the loop, seen from a relative top view. The paper pet takes your real pet's **coat colour and species** straight from its profile.
+
+<p align="center">
+  <img src="docs/img/village-cat.jpg" alt="PetScope village — a papercraft pop-up diorama with a cat walking a round lane past cottages" width="48%" />
+  &nbsp;
+  <img src="docs/img/village-dog.jpg" alt="PetScope village — the same village with a dog walking the lane" width="48%" />
+</p>
+
 See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full direction and roadmap.
 
 ---
