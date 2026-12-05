@@ -450,6 +450,19 @@ function showPet(profile) {
 
   renderTraits(profile);
   $('#pet-note').textContent = profile.notes || '';
+  updateVillageLink(profile);
+}
+
+// Point the "Visit your pet's village" button at the papercraft village, carrying the pet's
+// REAL coat colour and species from the stored profile (primary_color is always a #rrggbb hex).
+function updateVillageLink(profile) {
+  const link = $('#village-link');
+  if (!link) return;
+  const coat = /^#[0-9a-fA-F]{6}$/.test(profile.primary_color) ? profile.primary_color : '#e0882e';
+  const species = profile.species === 'dog' ? 'dog' : 'cat';
+  // explicit index.html: FastAPI StaticFiles doesn't auto-serve a directory index
+  link.href = `/static/village/index.html?species=${species}&coat=${encodeURIComponent(coat)}`;
+  link.hidden = false;
 }
 
 function renderTraits(p) {

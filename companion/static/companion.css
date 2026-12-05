@@ -113,6 +113,17 @@ main {
 .chip-btn:hover { background: rgba(255,255,255,0.1); transform: translateY(-1px); }
 .chip-btn:active { transform: translateY(0); }
 
+.village-btn {
+  display: block; margin-top: 14px; padding: 11px 14px;
+  text-align: center; text-decoration: none; font-weight: 600; font-size: 0.92rem;
+  color: #1a140a; border: none; border-radius: 12px;
+  background: linear-gradient(180deg, var(--accent), #e79a3c);
+  box-shadow: 0 4px 16px rgba(255, 180, 84, 0.22);
+  transition: transform 0.08s, box-shadow 0.15s, filter 0.15s;
+}
+.village-btn:hover { transform: translateY(-1px); filter: brightness(1.05); box-shadow: 0 6px 20px rgba(255, 180, 84, 0.3); }
+.village-btn:active { transform: translateY(0); }
+
 .trait-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
 .trait {
   font-size: 0.73rem; color: var(--muted);
