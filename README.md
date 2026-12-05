@@ -80,7 +80,8 @@ Luna — Sunday 27 Apr 2025
 # 1. Clone and enter
 git clone https://github.com/you/petscope && cd PetScope
 
-# 2. Install dependencies
+# 2. Install dependencies (a virtualenv is recommended)
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 # 3. Configure and run
@@ -88,7 +89,10 @@ cp config.yaml.example config.yaml   # edit pet names, camera index
 python petscope.py
 ```
 
-Open your browser at **http://127.0.0.1:8080** 🎉
+Open your browser at **http://127.0.0.1:8081** 🎉
+
+> **Intel Mac?** Use Python 3.11 or 3.12 — PyTorch has no Intel-macOS build for
+> Python 3.13+. See the note at the top of `requirements.txt`.
 
 ---
 

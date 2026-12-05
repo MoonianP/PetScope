@@ -1,8 +1,32 @@
+# PetScope dependencies
+#
+# Platform note:
+#   PyTorch no longer publishes wheels for Intel macOS (x86_64) after 2.2.2,
+#   and 2.2.2 has no build for Python 3.13+. On an Intel Mac, use Python 3.11
+#   or 3.12. Apple Silicon and Linux can raise the torch/torchvision caps
+#   below for a newer build (and MPS/CUDA acceleration) if desired.
+#
+# numpy is held below 2.0 because torch 2.2.x is compiled against the numpy
+# 1.x ABI; numpy 2.x causes runtime crashes with this torch.
+
+# --- ML / vision ---
+torch>=2.0.0,<2.3
+torchvision>=0.15.0,<0.18
 ultralytics>=8.0.0
 opencv-python>=4.8.0
+numpy>=1.24.0,<2.0
+
+# --- web dashboard + companion ---
 fastapi>=0.104.0
 uvicorn>=0.24.0
 jinja2>=3.1.0
-pyyaml>=6.0.0
+python-multipart>=0.0.6          # file uploads for the companion app
+
+# --- optional: cloud likeness (companion) ---
+# Only needed to turn on cloud likeness; the companion runs in local "fun
+# mode" without it. Set ANTHROPIC_API_KEY to activate.
+anthropic>=0.49.0
+
+# --- data / config ---
 sqlalchemy>=2.0.0
-numpy>=1.24.0
+pyyaml>=6.0.0

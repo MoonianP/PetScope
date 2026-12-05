@@ -393,8 +393,7 @@ footer {
         <span style="font-size:0.78rem;color:var(--muted)" id="feed-status">Connecting…</span>
       </div>
       <div class="feed-wrapper">
-        <img id="feed-img" src="/video_feed" alt="Live camera feed"
-             onerror="handleFeedError()" onload="handleFeedLoad()"/>
+        <img id="feed-img" src="/video_feed" alt="Live camera feed"/>
         <div class="no-camera-placeholder" id="no-camera">
           <div class="icon">📷</div>
           <h3>No Camera Signal</h3>
@@ -532,6 +531,19 @@ function handleFeedLoad() {
     feedOk = true;
   }
 }
+
+/* Bind feed handlers from JS (not inline) so they exist before the
+   image fires load/error — avoids a ReferenceError race on first paint. */
+(function bindFeedHandlers() {
+  const img = document.getElementById('feed-img');
+  if (!img) return;
+  img.addEventListener('load', handleFeedLoad);
+  img.addEventListener('error', handleFeedError);
+  // The image may have already finished loading/failing before this ran.
+  if (img.complete) {
+    (img.naturalWidth > 0 ? handleFeedLoad : handleFeedError)();
+  }
+})();
 
 /* ── Pet Cards ──────────────────────────────────────────── */
 function renderPetCards(pets) {

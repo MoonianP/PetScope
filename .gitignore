@@ -18,3 +18,6 @@ petscope.log
 
 # macOS
 .DS_Store
+
+# Companion pet uploads (user photos — never commit)
+companion_data/

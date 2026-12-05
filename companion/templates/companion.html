@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🐾 PetScope Companion</title>
+  <link rel="stylesheet" href="/static/companion.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🐾 PetScope <span>Companion</span></div>
+    <div id="mode-badge" class="badge badge-local" title="How likeness is generated">
+      checking…
+    </div>
+  </header>
+
+  <main>
+    <!-- Stage: the living pet -->
+    <section class="stage-card">
+      <canvas id="stage" width="720" height="360" aria-label="Your animated pet"></canvas>
+      <div id="empty-hint" class="empty-hint">
+        <div class="paw">🐾</div>
+        <p>Upload a photo of your cat or dog<br />and meet your animated companion.</p>
+      </div>
+
+      <div id="pet-controls" class="pet-controls" hidden>
+        <input id="pet-name" class="name-input" type="text" maxlength="40"
+               placeholder="Name your pet…" autocomplete="off" />
+        <div class="action-row">
+          <button id="btn-pet"  class="chip-btn" type="button">🫶 Pet</button>
+          <button id="btn-walk" class="chip-btn" type="button">🚶 Walk</button>
+          <button id="btn-sit"  class="chip-btn" type="button">🪑 Sit</button>
+          <button id="btn-sleep" class="chip-btn" type="button">💤 Sleep</button>
+        </div>
+        <div id="trait-chips" class="trait-chips"></div>
+        <p id="pet-note" class="pet-note"></p>
+      </div>
+    </section>
+
+    <!-- Upload panel -->
+    <section class="upload-card">
+      <h2>Create your pet</h2>
+
+      <div class="species-pick" role="radiogroup" aria-label="Species">
+        <label class="species-opt">
+          <input type="radio" name="species" value="cat" checked /> 🐱 Cat
+        </label>
+        <label class="species-opt">
+          <input type="radio" name="species" value="dog" /> 🐶 Dog
+        </label>
+      </div>
+
+      <label id="dropzone" class="dropzone" for="file-input">
+        <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden />
+        <span class="dz-icon">📷</span>
+        <span class="dz-text">Drop a photo here, or click to choose</span>
+        <span class="dz-sub">JPEG · PNG · WebP · GIF, up to 10 MB</span>
+      </label>
+
+      <p id="consent" class="consent"></p>
+
+      <div id="upload-status" class="upload-status" hidden></div>
+
+      <details class="gallery-wrap">
+        <summary>Your pets</summary>
+        <div id="gallery" class="gallery"></div>
+      </details>
+    </section>
+  </main>
+
+  <script src="/static/companion.js"></script>
+</body>
+</html>
