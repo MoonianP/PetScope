@@ -13,6 +13,26 @@
 
 ---
 
+## 🐾 Companion — meet your pet on screen _(new)_
+
+Upload a photo of your cat or dog and PetScope draws a **personalised animated companion** that looks like them and comes to life: it walks, sits, sleeps, and sprouts hearts when you pet it. It's the fun on-ramp to PetScope — the delight that gets you uploading, so later versions can add honest, vet-triage-framed health insight on the same photos.
+
+<p align="center">
+  <img src="docs/img/companion-cat.jpg" alt="PetScope Companion — an animated cat built from an uploaded photo" width="48%" />
+  &nbsp;
+  <img src="docs/img/companion-dog.jpg" alt="PetScope Companion — an animated dog built from an uploaded photo" width="48%" />
+</p>
+
+Runs locally in **fun mode** (nothing leaves your machine — the pet is built from on-device colour analysis); set `ANTHROPIC_API_KEY` for a closer **cloud likeness**. Start it with:
+
+```bash
+python run_companion.py        # http://127.0.0.1:8082
+```
+
+See [PROJECT_STATUS.md](PROJECT_STATUS.md) for the full direction and roadmap.
+
+---
+
 ## ✨ Features
 
 ### 🎯 Real-Time Detection & Tracking
