@@ -71,6 +71,39 @@ proven end-to-end (no API key was set during the build).
   specific pet's face. (This is by design.)
 - **No health analysis in V1** — intentional. V1 is pure delight; health is V2.
 
+### Companion V1.1 — the pet's village (papercraft) _(built & verified in-browser)_
+
+A second, richer way to see your pet: a **handcrafted papercraft pop-up diorama**
+(three.js), reached from a **"Visit your pet's village"** button on the pet
+screen. Built with the installed `papercraft` skill.
+
+- A **round lane** on a printed green; **cottages rise one by one** on their
+  hinges; **trees, pines, bushes, rocks, mushrooms, barrels, benches, a
+  signpost, flower beds** and door scenes fill it out; butterflies, birds,
+  cloud shadows and chimney smoke keep it alive.
+- Your **pet walks the loop forever**, seen from a **relative top view**.
+- The paper pet carries the **real pet's coat colour and species** — the
+  companion passes `primary_color` + `species` from the stored profile into the
+  village URL, so the paper pet matches the animated one.
+- **Cat** = the shipped critter art; **dog** = a hand-drawn dog (the kit ships a
+  cat and a fox but no dog). Both are **slotted crosses** (two printed cards at
+  90°) so the pet keeps volume from every angle as it circles.
+- Blur is deliberately low (`maxBlur: 4`, wide focus band) so the whole village
+  reads crisply.
+
+**Verified:** cat (`#e67828`) and dog (`#8c5a3c`) both render and walk the
+village, launched from the companion button and served by the companion app.
+
+**Honest caveats:**
+- The village pet uses **coat + species only** — it does **not** yet reflect
+  `pattern` / `secondary_color` (a tuxedo or pointed cat shows as a plain-coat
+  tabby/dog). Carrying markings through is the next polish.
+- The slotted-cross pet shows a faint vertical "slot" line when close and
+  dead-centre (normal for papercraft crosses; barely visible at top-view
+  distance).
+- It's a **stylised** pet walking (the critter art is a seated pose with a
+  trot-bob), not a leg-by-leg articulated walk.
+
 ---
 
 ## 4. How to run
@@ -115,12 +148,20 @@ PetScope/
 │   ├── likeness.py             — trait extraction: cloud (Claude vision) + local fallback
 │   ├── models.py               — PetProfile (the render contract) + validation
 │   ├── storage.py              — file-based persistence (companion_data/<id>/)
-│   ├── templates/companion.html
+│   ├── templates/companion.html — upload UI + "Visit your pet's village" button
 │   └── static/
 │       ├── companion.css
-│       └── companion.js        — upload flow + procedural animated pet renderer
+│       ├── companion.js        — upload flow + procedural animated pet renderer
+│       └── village/            — papercraft pop-up village (three.js diorama)
+│           ├── index.html      — standalone page (?species=&coat=), served at /static/village/index.html
+│           ├── scene.js        — the village world + the walking paper pet (cat/dog)
+│           ├── harness.js      — papercraft harness (vendored from the skill)
+│           └── pc/{lib,examples}/ — papercraft kit, vendored
 └── companion_data/             — uploaded photos + profiles (gitignored)
 ```
+
+The village link uses the explicit `index.html` path because FastAPI
+`StaticFiles` does not auto-serve a directory index.
 
 **Key routes:** `GET /`, `GET /api/status`, `POST /api/pet/upload`,
 `GET /api/pet/{id}`, `POST /api/pet/{id}/name`, `GET /api/pet/{id}/image`,
@@ -172,6 +213,11 @@ companion's V2.
 
 - [x] **V1 — Delight.** Upload → personalized animated companion. Zero health
       claims. _(Done, local fun mode verified.)_
+- [x] **V1.1 — The village.** Papercraft pop-up diorama with the pet walking a
+      round lane, linked from the companion and fed the real coat colour.
+      _(Done, verified in-browser.)_
+- [ ] **Carry markings into the village.** Pass `pattern` / `secondary_color`
+      so tuxedo / pointed / tabby pets match in the village too.
 - [ ] **Prove cloud likeness.** Set an API key, run a real photo through the
       cloud path, confirm trait quality.
 - [ ] **V2 — Honest health triage** on the same uploads: Body Condition Score /
@@ -191,12 +237,17 @@ companion's V2.
 - How health results are presented so they read as triage, not verdicts.
 - Whether to merge the companion into the main dashboard app or keep it
   standalone.
-- Git auth: nothing is committed yet; pushing to the MoonianP/PetScope remote
-  needs `gh auth login` / credentials set up.
+- Whether the village should become the **main** pet screen (vs. the current
+  canvas pet + a link to it).
+- Whether the dog should stay a hand-drawn stand-in or get a richer model, and
+  whether to add more species/breeds to the paper pet.
 
 ---
 
 ## 9. Status at a glance
 - **Companion V1:** working (local fun mode); cloud likeness coded, untested.
+- **Village (V1.1):** working; linked from the companion, carries the real coat
+  colour; markings not yet carried through.
 - **Live monitor:** working; 56/56 tests pass.
-- **Everything is uncommitted** working-tree changes.
+- **Git:** committed and pushed to `MoonianP/PetScope` `master` (companion,
+  village, companion→village wiring, and README screenshots).
